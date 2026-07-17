@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Cairo:wght@300;400;500;600;700&family=Montserrat:wght@300;400;600&family=Tajawal:wght@300;400;500;700&display=swap');
+@import "tailwindcss";
+
+/* 🎨 لوحة ألوان التحكم بالزر العائم وقابلية التخصيص */
+:root {
+  --floating-cart-bg: #50441f;       /* لون الخلفية لزر السلة العائم */
+  --floating-cart-hover-bg: #B08F1B; /* لون التحويم لزر السلة العائم */
+  --floating-cart-text: #3E2723;     /* لون النص والأيقونات داخل زر السلة العائم */
+}
+
+@theme {
+  --font-sans: "Montserrat", "Tajawal", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "El Messiri", "Amiri", serif;
+  --font-royal: "Aref Ruqaa", "Amiri", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF7F2;
+}
+::-webkit-scrollbar-thumb {
+  background: #C5A021;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #A38216;
+}
+
+/* Custom thin scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #E0D7C6;
+  border-radius: 2px;
+}
+
+/* Hardware-accelerated drawer transitions */
+.smooth-drawer {
+  will-change: transform;
+  transform: translate3d(-100%, 0, 0);
+  transition: transform 0.18s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.smooth-drawer.open {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Hardware-accelerated smooth overlay blur transition */
+.smooth-overlay {
+  will-change: opacity, backdrop-filter;
+  transition: opacity 0.18s cubic-bezier(0.25, 1, 0.5, 1), backdrop-filter 0.18s cubic-bezier(0.25, 1, 0.5, 1);
+  backdrop-filter: blur(0px);
+}
+
+.smooth-overlay.active {
+  opacity: 1 !important;
+  backdrop-filter: blur(5px) !important;
+  pointer-events: auto !important;
+}
+
+/* Scroll-driven Reveal Animations */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 40px, 0);
+  transition: opacity 0.7s cubic-bezier(0.215, 0.61, 0.355, 1), transform 0.7s cubic-bezier(0.215, 0.61, 0.355, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Stagger transition delay for grid items */
+.stagger-1 { transition-delay: 50ms; }
+.stagger-2 { transition-delay: 100ms; }
+.stagger-3 { transition-delay: 150ms; }
+.stagger-4 { transition-delay: 200ms; }
+
+/* Custom Floating Cart Button Style & Colors */
+.floating-cart-custom-btn {
+  background-color: var(--floating-cart-bg) !important;
+  color: var(--floating-cart-text) !important;
+}
+
+.floating-cart-custom-btn:hover {
+  background-color: var(--floating-cart-hover-bg) !important;
+}
+
+.floating-cart-custom-btn .bg-icon-frame {
+  background-color: rgba(62, 39, 35, 0.12) !important;
+  border: 1px solid rgba(62, 39, 35, 0.18) !important;
+}
+
+.floating-cart-custom-btn,
+.floating-cart-custom-btn *,
+.floating-cart-custom-btn svg,
+.floating-cart-custom-btn span,
+.floating-cart-custom-btn p {
+  color: var(--floating-cart-text) !important;
+  stroke: var(--floating-cart-text) !important;
+}
+
+
